@@ -2,6 +2,17 @@
 
 Newest entries at the top. Each entry records what was built or run, where, and the result.
 
+## 11/29/2026 - Microsoft Entra ID single sign-on (DEV, PRD prepared)
+
+| Step | What | Where | Result |
+|---|---|---|---|
+| 1 | Microsoft Entra ID directory (Entra ID Free, through an Azure pay-as-you-go account; no charges for Entra ID Free). Work user created for sign-in tests. | Azure portal | Directory ready. |
+| 2 | App registration **Document Loading Agent DEV**: single tenant, Web redirect URI `https://<DEV host>/ords/apex_authentication.callback`, client secret. | Azure portal, App registrations | Created. |
+| 3 | Web credential **Entra ID DLA DEV**, static ID `entra-id-dla`, Basic Authentication (client ID and secret, stored encrypted), valid for `https://login.microsoftonline.com/`. The static ID is the same in every workspace, so the imported application finds each workspace's own credential. | DEV, Workspace Utilities > Web Credentials | Created. |
+| 4 | Authentication scheme **Microsoft Entra ID**: Social Sign-In, OpenID Connect provider, tenant discovery URL, scope `profile email`, user name `#preferred_username#`. Made the current scheme. Oracle APEX Accounts kept as a fallback scheme. | DEV, application 300, Shared Components > Authentication Schemes | Sign-in with the work user, consent, Home page; sign-out and sign-in again; sign-in again after the static ID rename. All passed. |
+| 5 | App registration **Document Loading Agent PRD** (PRD redirect URI, its own client secret) and web credential **Entra ID DLA PRD** with the same static ID `entra-id-dla`, created before the release so the import uses it. | Azure portal; PRD, Workspace Utilities > Web Credentials | Created. |
+| 6 | Application 300 exported to `apex/f300.sql`. The export carries the credential's name, static ID and URL only, no client ID or secret. Search of all tracked files for both database host names. | repository | Exported; 0 hits. |
+
 ## 11/25/2026 (late afternoon) - CI/CD Pipeline Setup Guide
 
 | Step | What | Where | Result |

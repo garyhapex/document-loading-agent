@@ -33,7 +33,7 @@ prompt APPLICATION 300 - Document Loading Agent
 -- Application Export:
 --   Application:     300
 --   Name:            Document Loading Agent
---   Date and Time:   17:44 Tuesday November 24, 2026
+--   Date and Time:   05:21 Monday November 30, 2026
 --   Exported By:     GHALL
 --   Flashback:       0
 --   Export Type:     Application Export
@@ -50,7 +50,7 @@ prompt APPLICATION 300 - Document Loading Agent
 --         Breadcrumbs:            1
 --           Entries:              6
 --       Security:
---         Authentication:         1
+--         Authentication:         2
 --         Authorization:          1
 --       User Interface:
 --         Themes:                 1
@@ -89,7 +89,7 @@ wwv_imp_workspace.create_flow(
 ,p_timestamp_format=>'DS'
 ,p_timestamp_tz_format=>'DS'
 ,p_flow_image_prefix=>nvl(wwv_flow_application_install.get_image_prefix,'')
-,p_authentication_id=>wwv_flow_imp.id(63221108808513254)
+,p_authentication_id=>wwv_flow_imp.id(64814303209067742)
 ,p_application_tab_set=>0
 ,p_logo_type=>'T'
 ,p_logo_text=>'Document Loading Agent'
@@ -105,12 +105,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'Document Loading Agent'
 ,p_created_on=>wwv_flow_imp.dz('20261120012444Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261122011503Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261130043853Z')
 ,p_created_by=>'GHALL'
 ,p_last_updated_by=>'GHALL'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461366200330
-,p_version_scn=>'51227185015336'
+,p_version_scn=>'51301290821636'
 ,p_print_server_type=>'NATIVE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
@@ -130,6 +130,24 @@ wwv_imp_workspace.create_flow(
 ,p_nav_bar_list_id=>wwv_flow_imp.id(63222801886513358)
 ,p_nav_bar_list_template_id=>2849019392706229583
 ,p_nav_bar_template_options=>'#DEFAULT#'
+);
+end;
+/
+prompt --workspace/credentials/entra_id_dla_dev
+begin
+wwv_imp_workspace.create_credential(
+ p_id=>64813393872017660
+,p_name=>'Entra ID DLA DEV'
+,p_static_id=>'entra-id-dla'
+,p_authentication_type=>'BASIC'
+,p_valid_for_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'https://login.microsoftonline.com/',
+''))
+,p_prompt_on_install=>true
+,p_created_on=>wwv_flow_imp.dz('20261130042850Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130050300Z')
+,p_created_by=>'GHALL'
+,p_updated_by=>'GHALL'
 );
 end;
 /
@@ -1078,6 +1096,31 @@ wwv_flow_imp_shared.create_automation_action(
 ,p_stop_execution_on_error=>true
 ,p_created_on=>wwv_flow_imp.dz('20261120155731Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261120155819Z')
+,p_created_by=>'GHALL'
+,p_updated_by=>'GHALL'
+);
+end;
+/
+prompt --application/shared_components/security/authentications/microsoft_entra_id
+begin
+wwv_flow_imp_shared.create_authentication(
+ p_id=>wwv_flow_imp.id(64814303209067742)
+,p_name=>'Microsoft Entra ID'
+,p_static_id=>'microsoft-entra-id'
+,p_scheme_type=>'NATIVE_SOCIAL'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'authentication_provider', 'OPENID_CONNECT',
+  'credential_store', 64813393872017660,
+  'discovery_url', 'https://login.microsoftonline.com/0406ff2e-4812-472c-ad9d-a23f3949372d/v2.0/.well-known/openid-configuration',
+  'scope', 'profile email',
+  'uppercase_username', 'N',
+  'username', '#preferred_username#',
+  'verify_attributes', 'Y')).to_clob
+,p_use_secure_cookie_yn=>'N'
+,p_ras_mode=>0
+,p_version_scn=>'SH256:topVnAQBrBMFVtap3X7KaqDqQA2X4SmSiCbXuUIMu8I'
+,p_created_on=>wwv_flow_imp.dz('20261130043711Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130043853Z')
 ,p_created_by=>'GHALL'
 ,p_updated_by=>'GHALL'
 );
@@ -4812,7 +4855,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'21'
 ,p_created_on=>wwv_flow_imp.dz('20261121224223Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261121231928Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129211855Z')
 ,p_created_by=>'GHALL'
 ,p_last_updated_by=>'GHALL'
 );
@@ -4919,6 +4962,8 @@ wwv_flow_imp_page.create_region_column(
 ,p_session_state_data_type=>'VARCHAR2'
 ,p_item_type=>'NATIVE_ROW_ACTION'
 ,p_display_sequence=>30
+,p_use_as_row_header=>false
+,p_include_in_export=>true
 ,p_updated_on=>wwv_flow_imp.dz('20261121231928Z')
 ,p_updated_by=>'GHALL'
 );
@@ -4932,6 +4977,8 @@ wwv_flow_imp_page.create_region_column(
   'enable_multi_select', 'Y',
   'hide_control', 'N',
   'show_select_all', 'Y')).to_clob
+,p_use_as_row_header=>false
+,p_include_in_export=>true
 ,p_updated_on=>wwv_flow_imp.dz('20261121231928Z')
 ,p_updated_by=>'GHALL'
 );
