@@ -2,6 +2,14 @@
 
 Newest entries at the top. Each entry records what was built or run, where, and the result.
 
+## 11/29/2026 (night) - Release v1.1.0: single sign-on on PRD; SSO setup guide
+
+| Step | What | Where | Result |
+|---|---|---|---|
+| 1 | Release **v1.1.0** published ("Microsoft Entra ID sign-in") and approved for PRD. | GitHub, Deploy to PRD run #19 | Check and deploy passed; 2 min 17 s. |
+| 2 | Sign-in test on PRD: the application went to Microsoft with the PRD client ID; signed in as the work user. | PRD, application 300 | Home page opened as the work user. |
+| 3 | `docs/DLA_SSO_SETUP_GUIDE.md`: how single sign-on was set up (Microsoft side, APEX side, testing, another environment, troubleshooting, secret renewal). 30 screenshots in `docs/images/sso-guide/`, with the e-mail address, directory name, database addresses and Azure IDs blurred. README links to it. | repository | Written. |
+
 ## 11/29/2026 - Microsoft Entra ID single sign-on (DEV, PRD prepared)
 
 | Step | What | Where | Result |

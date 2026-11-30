@@ -65,7 +65,7 @@ Oracle Autonomous Database 26ai with APEX 26.1 (DEV and PRD). Uses JSON_TABLE, A
 | `samples/invoices/` | Fictional sample invoices, PDF and PNG |
 | `samples/invoices-gas/` | Fictional natural gas invoices: 2 clean, 4 with a planted problem |
 | `samples/invoices-gas-set2/` | Second set: 4 clean, 2 with a planted problem; made by `make_gas_set2_invoices.py` |
-| `docs/` | Demo script; CI/CD Pipeline Developer Guide and Setup Guide |
+| `docs/` | Demo script; CI/CD Pipeline Developer Guide and Setup Guide; SSO Setup Guide |
 | `.github/workflows/` | `deploy.yml`, the CI/CD pipeline (GitHub Actions) |
 | `db/deploy/` | Pipeline files: `changelog.xml` (Liquibase list of install scripts), `apex_import.sql`, `verify.sql` |
 
@@ -110,6 +110,10 @@ On a PC that should run the relay all the time, install it as a Windows service 
 
 To remove it: `Setup-DLA-Relay.cmd /uninstall`. Ollama itself still runs in the signed-in user's account; invoices wait while nobody is signed in.
 
+## Single sign-on (Microsoft Entra ID)
+
+Application 300 signs people in with their Microsoft work account: authentication scheme **Microsoft Entra ID** (Social Sign-In, OpenID Connect), with the client ID and secret in a workspace web credential whose static ID, `entra-id-dla`, is the same in DEV and PRD. Oracle APEX Accounts is kept as a fallback scheme. Each environment has its own app registration and secret; the web credential must exist in the target workspace before a release. Step by step with screenshots: [`docs/DLA_SSO_SETUP_GUIDE.md`](docs/DLA_SSO_SETUP_GUIDE.md).
+
 ## Deployment pipeline (CI/CD)
 
 Day-to-day use, step by step with screenshots: [`docs/DLA_CICD_PIPELINE_DEVELOPER_GUIDE.md`](docs/DLA_CICD_PIPELINE_DEVELOPER_GUIDE.md). How the pipeline was built, to build it again elsewhere: [`docs/DLA_CICD_PIPELINE_SETUP_GUIDE.md`](docs/DLA_CICD_PIPELINE_SETUP_GUIDE.md).
@@ -149,7 +153,7 @@ The pipeline signs in with three repository secrets: `PRD_WALLET_BASE64`, `PRD_D
 
 ## Status
 
-Working end to end on DEV and on PRD (the pipeline deploys to PRD; the relay feeds PRD as a Windows service). First release **v1.0.0** published and deployed to PRD on 11/25/2026. `CHANGELOG.md` records everything that was built and run, by date.
+Working end to end on DEV and on PRD (the pipeline deploys to PRD; the relay feeds PRD as a Windows service). First release **v1.0.0** published and deployed to PRD on 11/25/2026; **v1.1.0** (Microsoft Entra ID single sign-on) on 11/29/2026. `CHANGELOG.md` records everything that was built and run, by date.
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -159,3 +163,4 @@ Working end to end on DEV and on PRD (the pipeline deploys to PRD; the relay fee
 | 4 | Watched folder, compare page, dashboard, live updates, vendors page, demo script | Complete 11/21/2026 |
 | 5 | CI/CD pipeline: GitHub Actions, approval gate, Liquibase, APEX import, verify | Complete 11/24/2026 |
 | 6 | Release-only production deploys, first release v1.0.0, Review and Compare Models tested on PRD | Complete 11/25/2026 |
+| 7 | Single sign-on with Microsoft Entra ID on DEV and PRD, release v1.1.0, SSO setup guide | Complete 11/29/2026 |
