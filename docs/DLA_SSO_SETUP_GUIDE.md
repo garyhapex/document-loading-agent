@@ -68,7 +68,7 @@ sequenceDiagram
     M->>A: Sends the user back to<br/>/ords/apex_authentication.callback with a one-time code
     A->>M: Trades the code for tokens,<br/>proving itself with client ID + client secret
     M->>A: ID token: who the user is (preferred_username)
-    A->>U: APEX session starts; Home page opens
+    A->>U: APEX session starts, Home page opens
 ```
 
 - The **redirect address** (step 4) must match the app registration exactly, or Microsoft refuses.
